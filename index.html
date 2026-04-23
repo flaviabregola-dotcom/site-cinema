@@ -1,0 +1,427 @@
+
+Flavia Bregola
+18:56 (há 6 minutos)
+para mim
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>MeuFlix</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: #0b0f19;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* 🔐 LOGIN */
+#login {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: url("https://image.tmdb.org/t/p/original/rAiYTfKGqDCRIIqo664sY9XZIvQ.jpg") center/cover;
+  position: relative;
+}
+
+#login::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+}
+
+.login-box {
+  position: relative;
+  background: rgba(20,20,20,0.6);
+  backdrop-filter: blur(12px);
+  padding: 35px;
+  border-radius: 16px;
+  width: 320px;
+  text-align: center;
+}
+
+.login-box h1 {
+  color: #00d4ff;
+}
+
+.login-box input {
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: #111827;
+  color: white;
+}
+
+.login-box button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(90deg, #00d4ff, #0077ff);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* 🎬 SITE */
+#site {
+  display: none;
+}
+
+/* NAVBAR */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 10;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 25px;
+
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(10px);
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 800;
+  color: #00d4ff;
+}
+
+.menu {
+  margin-left: 10px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: white;
+  background: rgba(255,255,255,0.08);
+  cursor: pointer;
+}
+
+#search {
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+  background: #111827;
+  color: white;
+}
+
+/* 🎬 HERO */
+.hero {
+  margin-top: 60px;
+  height: 500px;
+  position: relative;
+  background: url("https://image.tmdb.org/t/p/original/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg") center/cover;
+  display: flex;
+  align-items: center;
+  padding: 60px;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(0,0,0,0.95), transparent);
+}
+
+.hero-content {
+  position: relative;
+  max-width: 500px;
+}
+
+.btn {
+  margin-top: 10px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #00d4ff;
+  cursor: pointer;
+}
+
+/* 🎞 CARROSSEL */
+.carousel {
+  padding: 30px;
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  gap: 18px;
+  animation: scroll 25s linear infinite;
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* 📽 CARD */
+.card {
+  min-width: 180px;
+  background: #141a2a;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.08);
+}
+
+.card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.card h3 {
+  margin: 8px;
+}
+
+.resumo {
+  font-size: 12px;
+  color: #aaa;
+  margin: 0 8px;
+}
+
+.estrelas {
+  color: gold;
+  margin: 5px 8px;
+}
+
+.card button {
+  width: 90%;
+  margin: 10px;
+  padding: 8px;
+  border: none;
+  border-radius: 8px;
+  background: #00d4ff;
+  cursor: pointer;
+}
+
+/* ❤️ */
+.heart {
+  display: block;
+  margin: 10px;
+  cursor: pointer;
+}
+
+.heart.active {
+  color: red;
+}
+
+/* 🎥 MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+}
+
+.modal-content {
+  background: #111827;
+  margin: 5% auto;
+  width: 60%;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.close {
+  float: right;
+  cursor: pointer;
+  font-size: 24px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔐 LOGIN -->
+<div id="login">
+  <div class="login-box">
+    <h1>🎬 MeuFlix</h1>
+    <input id="user" placeholder="Usuário">
+    <input type="password" placeholder="Senha">
+    <button onclick="entrar()">Entrar</button>
+  </div>
+</div>
+
+<!-- 🎬 SITE -->
+<div id="site">
+
+<header class="navbar">
+  <div class="logo">MeuFlix</div>
+
+  <input id="search" placeholder="Buscar filme..." onkeyup="buscar()">
+
+  <nav>
+    <a class="menu">Início</a>
+    <a class="menu">Filmes</a>
+    <a class="menu">Séries</a>
+    <a class="menu" onclick="adicionarFilme()">+ Filme</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Interestelar</h1>
+    <p>Uma viagem pelo espaço e tempo.</p>
+    <button class="btn" onclick="abrir('Interestelar')">▶ Assistir</button>
+  </div>
+</section>
+
+<!-- 🎞 CARROSSEL -->
+<div class="carousel">
+  <div class="track" id="track">
+
+    <div class="card">
+      <img src="https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg">
+      <h3>Matrix</h3>
+      <p class="resumo">Realidade simulada.</p>
+      <div class="estrelas">⭐⭐⭐⭐☆</div>
+      <button onclick="abrir('Matrix')">Assistir</button>
+      <span class="heart" onclick="fav(this)">❤️</span>
+    </div>
+
+    <div class="card">
+      <img src="https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg">
+      <h3>Batman</h3>
+      <p class="resumo">Herói de Gotham.</p>
+      <div class="estrelas">⭐⭐⭐⭐⭐</div>
+      <button onclick="abrir('Batman')">Assistir</button>
+      <span class="heart" onclick="fav(this)">❤️</span>
+    </div>
+
+    <!-- 🌍 AVATAR (CAPA CORRIGIDA) -->
+    <div class="card">
+      <img src="https://image.tmdb.org/t/p/original/8Y7WrRK1iQHEX7UIftBeBMjPjWD.jpg">
+      <h3>Avatar</h3>
+      <p class="resumo">Pandora.</p>
+      <div class="estrelas">⭐⭐⭐⭐⭐</div>
+      <button onclick="abrir('Avatar')">Assistir</button>
+      <span class="heart" onclick="fav(this)">❤️</span>
+    </div>
+
+    <!-- 👻 ANNABELLE (CAPA CORRIGIDA) -->
+    <div class="card">
+      <img src="https://www.wearemoviegeeks.com/wp-content/uploads/Annabelle-2014-Movie-Poster.jpg">
+      <h3>Annabelle</h3>
+      <p class="resumo">Boneca amaldiçoada.</p>
+      <div class="estrelas">⭐⭐⭐⭐☆</div>
+      <button onclick="abrir('Annabelle')">Assistir</button>
+      <span class="heart" onclick="fav(this)">❤️</span>
+    </div>
+
+    <!-- 😂 CLICK (CAPA CORRIGIDA) -->
+    <div class="card">
+      <img src="https://m.media-amazon.com/images/M/MV5BMTA1MTUxNDY4NzReQTJeQWpwZ15BbWU2MDE3ODAxNw@@._V1_FMjpg_UX1000_.jpg">
+      <h3>Click</h3>
+      <p class="resumo">Comédia do tempo.</p>
+      <div class="estrelas">⭐⭐⭐⭐☆</div>
+      <button onclick="abrir('Click')">Assistir</button>
+      <span class="heart" onclick="fav(this)">❤️</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- 🎥 MODAL -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="fechar()">&times;</span>
+
+    <h2 id="titulo"></h2>
+    <p id="desc"></p>
+    <iframe id="trailer" width="100%" height="300"></iframe>
+
+  </div>
+</div>
+
+</div>
+
+<script>
+function entrar() {
+  let user = document.getElementById("user").value;
+  let pass = document.querySelector("input[type='password']").value;
+
+  if (user && pass) {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("site").style.display = "block";
+  }
+}
+
+function abrir(filme) {
+  const data = {
+    "Matrix": ["Matrix", "Realidade simulada.", "https://www.youtube.com/embed/vKQi3bBA1y8"],
+    "Batman": ["Batman", "Herói de Gotham.", "https://www.youtube.com/embed/EXeTwQWrcwY"],
+    "Interestelar": ["Interestelar", "Espaço e tempo.", "https://www.youtube.com/embed/zSWdZVtXT7E"],
+    "Avatar": ["Avatar", "Pandora.", "https://www.youtube.com/embed/5PSNL1qE6VY"],
+    "Annabelle": ["Annabelle", "Boneca amaldiçoada.", "https://www.youtube.com/embed/paFgQNPGlsg"],
+    "Click": ["Click", "Comédia do tempo.", "https://www.bing.com/videos/riverview/relatedvideo?q=click+treiler&&mid=FC098FD1BAC5FF73A2D5FC098FD1BAC5FF73A2D5&churl=https%3a%2f%2fwww.youtube.com%2fchannel%2fUCTCjFFoX1un-j7ni4B6HJ3Q&FORM=VAMGZC"]
+  };
+
+  document.getElementById("titulo").innerText = data[filme][0];
+  document.getElementById("desc").innerText = data[filme][1];
+  document.getElementById("trailer").src = data[filme][2];
+
+  document.getElementById("modal").style.display = "block";
+}
+
+function fechar() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function buscar() {
+  let input = document.getElementById("search").value.toLowerCase();
+  let cards = document.querySelectorAll(".card");
+
+  cards.forEach(card => {
+    let titulo = card.querySelector("h3").innerText.toLowerCase();
+    card.style.display = titulo.includes(input) ? "block" : "none";
+  });
+}
+
+function fav(el) {
+  el.classList.toggle("active");
+}
+
+function adicionarFilme() {
+  let nome = prompt("Nome do filme:");
+  let img = prompt("URL da imagem da capa (ou vazio para padrão):");
+  let resumo = prompt("Resumo:");
+
+  if (!img || img.trim() === "") {
+    img = "https://via.placeholder.com/300x450/111827/ffffff?text=Sem+Capa";
+  }
+
+  let card = document.createElement("div");
+  card.className = "card";
+
+  card.innerHTML = `
+    <img src="${img}">
+    <h3>${nome}</h3>
+    <p class="resumo">${resumo}</p>
+    <div class="estrelas">⭐⭐⭐⭐☆</div>
+    <button onclick="abrir('${nome}')">Assistir</button>
+    <span class="heart" onclick="fav(this)">❤️</span>
+  `;
+
+  document.getElementById("track").appendChild(card);
+}
+</script>
+
+</body>
+</html>
